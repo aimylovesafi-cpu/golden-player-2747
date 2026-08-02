@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#FF1493">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden Player</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #050507;
+            font-family: Arial, sans-serif;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <header class="text-white p-4 text-center glass">
+        <h1 class="text-3xl font-bold">Golden Player</h1>
+    </header>
+    <main class="container mx-auto p-4 mt-4 glass">
+        <h2 class="text-2xl font-bold mb-4">Play Your Favorite Videos</h2>
+        <input type="file" id="fileInput" class="block mb-4" accept=".mp3, .ogg, .mp4, .webm">
+        <video id="videoPlayer" class="w-full h-64 mb-4" controls></video>
+        <button id="playButton" class="bg-orange-500 hover:bg-orange-700 text-white font-bold py-2 px-4 rounded">Play</button>
+    </main>
+    <script>
+        const fileInput = document.getElementById('fileInput');
+        const videoPlayer = document.getElementById('videoPlayer');
+        const playButton = document.getElementById('playButton');
+
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            const url = URL.createObjectURL(file);
+            videoPlayer.src = url;
+        });
+
+        playButton.addEventListener('click', () => {
+            videoPlayer.play();
+        });
+    </script>
+<script>if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script></body>
+</html>
